@@ -1,11 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Cleudo Nogueira 78511 -->
+    
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cleudo Nogueira</title>
-    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+    
+    
+    <title>Portfolio Project | Multi-column layout gallery</title>
+    <meta name="description" content="A gallery of responsive multi-column layouts">
 
    <!-- Tailwind CSS (include once per page) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -14,9 +18,22 @@
     <style type="text/tailwindcss">
 
         /* Paste CSS styles here */
-/* ===== Split section ===== */
+        .section-selector-1 h2 {
+            font-family: 'Saira Condensed', sans-serif;
+            letter-spacing: 2px;
+        }
 
-/* ===== Split section ===== */
+        .section-selector-1 p {
+            font-family: 'Saira Condensed', sans-serif;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        .section-selector-2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ===== Split section ===== */
 
 @layer components {
 
@@ -145,15 +162,199 @@
 
 }
 
+/* ===== Three-column section ===== */
 
-.section-selector-1 h2 {
-    font-family: 'Saira Condensed', sans-serif;
-    letter-spacing: 2px;
-}
-.section-selector-1 p {
-    font-family: 'Saira Condensed', sans-serif;
-    letter-spacing: 1px;
-    font-weight: 400
+@layer components {
+
+    .three-col {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+    }
+
+    /* Intro: centred above the columns. Width is measured in
+       characters (60ch is about 600px at this 18px text size). */
+    .three-col-intro {
+        @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
+    }
+
+    .three-col-intro h2 {
+        @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+    }
+
+    .three-col-intro p {
+        @apply mt-3 text-xl leading-relaxed;
+    }
+
+    /* "Intro alignment: Left": add three-col-intro-left to the section.
+       The intro lines up with the left edge of the cards, and its
+       text stays a readable width. */
+    .three-col-intro-left .three-col-intro {
+        @apply max-w-[460px] text-left lg:max-w-[1356px];
+    }
+
+    .three-col-intro-left .three-col-intro > * {
+        @apply max-w-[60ch];
+    }
+
+    /* Three columns from lg (1024px). Below that, one centred
+       column no wider than the images (460px), so they never stretch. */
+    .three-col-grid {
+        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 lg:max-w-[1356px] lg:grid-cols-3 lg:gap-x-16 lg:gap-y-16;
+    }
+
+    .three-col-card {
+        @apply flex flex-col;
+    }
+
+    .three-col-card img {
+        @apply block h-auto w-full;
+    }
+
+    .three-col-card h3 {
+        @apply mt-5 text-xl md:text-2xl font-normal leading-snug;
+    }
+
+    .three-col-card p {
+        @apply mt-2 text-lg leading-normal;
+    }
+
+    /* Column background: coloured cards with padding and rounded corners;
+       the image runs edge to edge across the top. */
+    .three-col-card-bg .three-col-card {
+        @apply overflow-hidden rounded-xl;
+    }
+
+    .three-col-card-bg .three-col-card-body {
+        @apply px-6 pb-6;
+    }
+
+    /* Card icons: shown instead of the image. Size and colour are
+       classes in the HTML. */
+    .three-col-icon {
+        @apply block shrink-0;
+    }
+
+    .three-col-card-bg .three-col-icon {
+        @apply mx-6 mt-6;
+    }
+
+    /* Card borders: add three-col-bordered to the section. The card gets
+       padding, so the image sits inside the border. Thickness, corners,
+       shadow and colours are classes on each card in the HTML. */
+    .three-col-bordered .three-col-card {
+        @apply p-4;
+    }
+
+    .three-col-bordered .three-col-card-body {
+        @apply px-0 pb-0;
+    }
+
+    .three-col-bordered .three-col-icon {
+        @apply m-0;
+    }
+
+    /* Rounded cards: slightly smaller rounded corners on the image */
+    .three-col-bordered .three-col-card.rounded-xl img,
+    .three-col-bordered .three-col-card.rounded-xl .three-col-image-link {
+        @apply rounded-lg;
+    }
+
+    /* H3 links: always underlined to show they are clickable.
+       Their colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .three-col-card h3 a {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+    }
+
+    .three-col-card h3 a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    /* Image links: on hover or keyboard focus the image zooms in
+       slightly within its frame and darkens a little. */
+    .three-col-image-link {
+        @apply block overflow-hidden;
+    }
+
+    .three-col-image-link img {
+        transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+
+    .three-col-image-link:hover img,
+    .three-col-image-link:focus-visible img {
+        transform: scale(1.05);
+        filter: brightness(0.85);
+    }
+
+    /* Focus ring drawn inside the image, so rounded cards cannot clip it */
+    .three-col-image-link:focus-visible {
+        outline: 3px solid white;
+        outline-offset: -6px;
+    }
+
+    /* Reduced motion: keep the darkening, drop the zoom */
+    @media (prefers-reduced-motion: reduce) {
+        .three-col-image-link img {
+            transition: filter 300ms ease-out;
+        }
+
+        .three-col-image-link:hover img,
+        .three-col-image-link:focus-visible img {
+            transform: none;
+        }
+    }
+
+    /* Card buttons: the last item in each card. The card body stretches,
+       so buttons line up along the bottom of each row of cards. */
+    .three-col-card-body {
+        @apply flex flex-1 flex-col;
+    }
+
+    .three-col-buttons {
+        @apply mt-auto flex flex-wrap gap-4 pt-6;
+    }
+
+    /* A link styled as a button; its shape and colours are classes in the HTML. */
+    .three-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .three-col-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .three-col-button:hover .three-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .three-col-button:hover .three-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* Edited text stays plain and wraps safely */
+    .three-col-intro h2,
+    .three-col-intro p,
+    .three-col-card h3,
+    .three-col-card p {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .three-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .three-col .three-col-badge + * {
+        @apply mt-0;
+    }
+
 }
 /* ===== Three-column section ===== */
 
@@ -350,205 +551,6 @@
     }
 
 }
-
-.section-selector-2 { font-family: 'Playfair Display', serif }
-
-/* ===== Three-column section ===== */
-
-@layer components {
-
-    .three-col {
-        @apply w-full px-6 py-16 md:px-12 md:py-24;
-    }
-
-    /* Intro: centred above the columns. Width is measured in
-       characters (60ch is about 600px at this 18px text size). */
-    .three-col-intro {
-        @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
-    }
-
-    .three-col-intro h2 {
-        @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
-    }
-
-    .three-col-intro p {
-        @apply mt-3 text-xl leading-relaxed;
-    }
-
-    /* "Intro alignment: Left": add three-col-intro-left to the section.
-       The intro lines up with the left edge of the cards, and its
-       text stays a readable width. */
-    .three-col-intro-left .three-col-intro {
-        @apply max-w-[460px] text-left lg:max-w-[1356px];
-    }
-
-    .three-col-intro-left .three-col-intro > * {
-        @apply max-w-[60ch];
-    }
-
-    /* Three columns from lg (1024px). Below that, one centred
-       column no wider than the images (460px), so they never stretch. */
-    .three-col-grid {
-        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 lg:max-w-[1356px] lg:grid-cols-3 lg:gap-x-16 lg:gap-y-16;
-    }
-
-    .three-col-card {
-        @apply flex flex-col;
-    }
-
-    .three-col-card img {
-        @apply block h-auto w-full;
-    }
-
-    .three-col-card h3 {
-        @apply mt-5 text-xl md:text-2xl font-normal leading-snug;
-    }
-
-    .three-col-card p {
-        @apply mt-2 text-lg leading-normal;
-    }
-
-    /* Column background: coloured cards with padding and rounded corners;
-       the image runs edge to edge across the top. */
-    .three-col-card-bg .three-col-card {
-        @apply overflow-hidden rounded-xl;
-    }
-
-    .three-col-card-bg .three-col-card-body {
-        @apply px-6 pb-6;
-    }
-
-    /* Card icons: shown instead of the image. Size and colour are
-       classes in the HTML. */
-    .three-col-icon {
-        @apply block shrink-0;
-    }
-
-    .three-col-card-bg .three-col-icon {
-        @apply mx-6 mt-6;
-    }
-
-    /* Card borders: add three-col-bordered to the section. The card gets
-       padding, so the image sits inside the border. Thickness, corners,
-       shadow and colours are classes on each card in the HTML. */
-    .three-col-bordered .three-col-card {
-        @apply p-4;
-    }
-
-    .three-col-bordered .three-col-card-body {
-        @apply px-0 pb-0;
-    }
-
-    .three-col-bordered .three-col-icon {
-        @apply m-0;
-    }
-
-    /* Rounded cards: slightly smaller rounded corners on the image */
-    .three-col-bordered .three-col-card.rounded-xl img,
-    .three-col-bordered .three-col-card.rounded-xl .three-col-image-link {
-        @apply rounded-lg;
-    }
-
-    /* H3 links: always underlined to show they are clickable.
-       Their colours are classes in the HTML.
-       Thickness and offset are in em, so they scale with the text. */
-    .three-col-card h3 a {
-        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
-    }
-
-    .three-col-card h3 a:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 3px;
-        border-radius: 2px;
-    }
-
-    /* Image links: on hover or keyboard focus the image zooms in
-       slightly within its frame and darkens a little. */
-    .three-col-image-link {
-        @apply block overflow-hidden;
-    }
-
-    .three-col-image-link img {
-        transition: transform 300ms ease-out, filter 300ms ease-out;
-    }
-
-    .three-col-image-link:hover img,
-    .three-col-image-link:focus-visible img {
-        transform: scale(1.05);
-        filter: brightness(0.85);
-    }
-
-    /* Focus ring drawn inside the image, so rounded cards cannot clip it */
-    .three-col-image-link:focus-visible {
-        outline: 3px solid white;
-        outline-offset: -6px;
-    }
-
-    /* Reduced motion: keep the darkening, drop the zoom */
-    @media (prefers-reduced-motion: reduce) {
-        .three-col-image-link img {
-            transition: filter 300ms ease-out;
-        }
-
-        .three-col-image-link:hover img,
-        .three-col-image-link:focus-visible img {
-            transform: none;
-        }
-    }
-
-    /* Card buttons: the last item in each card. The card body stretches,
-       so buttons line up along the bottom of each row of cards. */
-    .three-col-card-body {
-        @apply flex flex-1 flex-col;
-    }
-
-    .three-col-buttons {
-        @apply mt-auto flex flex-wrap gap-4 pt-6;
-    }
-
-    /* A link styled as a button; its shape and colours are classes in the HTML. */
-    .three-col-button {
-        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
-    }
-
-    /* Optional icon after the button text */
-    .three-col-button-icon {
-        @apply size-5 shrink-0 transition-transform duration-200;
-    }
-
-    /* Arrows nudge in their direction on hover */
-    .three-col-button:hover .three-col-icon-nudge-right {
-        @apply motion-safe:translate-x-0.75;
-    }
-
-    .three-col-button:hover .three-col-icon-nudge-up-right {
-        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
-    }
-
-    /* Edited text stays plain and wraps safely */
-    .three-col-intro h2,
-    .three-col-intro p,
-    .three-col-card h3,
-    .three-col-card p {
-        overflow-wrap: anywhere;
-        white-space: pre-wrap;
-    }
-
-
-    /* Badge: a short label above the H2. Its shape, weight and
-       colours are classes in the HTML. */
-    .three-col-badge {
-        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
-        overflow-wrap: anywhere;
-        white-space: pre-wrap;
-    }
-
-    .three-col .three-col-badge + * {
-        @apply mt-0;
-    }
-
-}
-
 
 .section-selector-3 { font-family: 'Inter', sans-serif }
 
@@ -758,223 +760,14 @@
 
 }
 
-/* ===== Three-column section ===== */
-
-@layer components {
-
-    .three-col {
-        @apply w-full px-6 py-16 md:px-12 md:py-24;
-    }
-
-    /* Intro: centred above the columns. Width is measured in
-       characters (60ch is about 600px at this 18px text size). */
-    .three-col-intro {
-        @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
-    }
-
-    .three-col-intro h2 {
-        @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
-    }
-
-    .three-col-intro p {
-        @apply mt-3 text-xl leading-relaxed;
-    }
-
-    /* "Intro alignment: Left": add three-col-intro-left to the section.
-       The intro lines up with the left edge of the cards, and its
-       text stays a readable width. */
-    .three-col-intro-left .three-col-intro {
-        @apply max-w-[460px] text-left lg:max-w-[1356px];
-    }
-
-    .three-col-intro-left .three-col-intro > * {
-        @apply max-w-[60ch];
-    }
-
-    /* Three columns from lg (1024px). Below that, one centred
-       column no wider than the images (460px), so they never stretch. */
-    .three-col-grid {
-        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 lg:max-w-[1356px] lg:grid-cols-3 lg:gap-x-16 lg:gap-y-16;
-    }
-
-    .three-col-card {
-        @apply flex flex-col;
-    }
-
-    .three-col-card img {
-        @apply block h-auto w-full;
-    }
-
-    .three-col-card h3 {
-        @apply mt-5 text-xl md:text-2xl font-normal leading-snug;
-    }
-
-    .three-col-card p {
-        @apply mt-2 text-lg leading-normal;
-    }
-
-    /* Column background: coloured cards with padding and rounded corners;
-       the image runs edge to edge across the top. */
-    .three-col-card-bg .three-col-card {
-        @apply overflow-hidden rounded-xl;
-    }
-
-    .three-col-card-bg .three-col-card-body {
-        @apply px-6 pb-6;
-    }
-
-    /* Card icons: shown instead of the image. Size and colour are
-       classes in the HTML. */
-    .three-col-icon {
-        @apply block shrink-0;
-    }
-
-    .three-col-card-bg .three-col-icon {
-        @apply mx-6 mt-6;
-    }
-
-    /* Card borders: add three-col-bordered to the section. The card gets
-       padding, so the image sits inside the border. Thickness, corners,
-       shadow and colours are classes on each card in the HTML. */
-    .three-col-bordered .three-col-card {
-        @apply p-4;
-    }
-
-    .three-col-bordered .three-col-card-body {
-        @apply px-0 pb-0;
-    }
-
-    .three-col-bordered .three-col-icon {
-        @apply m-0;
-    }
-
-    /* Rounded cards: slightly smaller rounded corners on the image */
-    .three-col-bordered .three-col-card.rounded-xl img,
-    .three-col-bordered .three-col-card.rounded-xl .three-col-image-link {
-        @apply rounded-lg;
-    }
-
-    /* H3 links: always underlined to show they are clickable.
-       Their colours are classes in the HTML.
-       Thickness and offset are in em, so they scale with the text. */
-    .three-col-card h3 a {
-        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
-    }
-
-    .three-col-card h3 a:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 3px;
-        border-radius: 2px;
-    }
-
-    /* Image links: on hover or keyboard focus the image zooms in
-       slightly within its frame and darkens a little. */
-    .three-col-image-link {
-        @apply block overflow-hidden;
-    }
-
-    .three-col-image-link img {
-        transition: transform 300ms ease-out, filter 300ms ease-out;
-    }
-
-    .three-col-image-link:hover img,
-    .three-col-image-link:focus-visible img {
-        transform: scale(1.05);
-        filter: brightness(0.85);
-    }
-
-    /* Focus ring drawn inside the image, so rounded cards cannot clip it */
-    .three-col-image-link:focus-visible {
-        outline: 3px solid white;
-        outline-offset: -6px;
-    }
-
-    /* Reduced motion: keep the darkening, drop the zoom */
-    @media (prefers-reduced-motion: reduce) {
-        .three-col-image-link img {
-            transition: filter 300ms ease-out;
-        }
-
-        .three-col-image-link:hover img,
-        .three-col-image-link:focus-visible img {
-            transform: none;
-        }
-    }
-
-    /* Card buttons: the last item in each card. The card body stretches,
-       so buttons line up along the bottom of each row of cards. */
-    .three-col-card-body {
-        @apply flex flex-1 flex-col;
-    }
-
-    .three-col-buttons {
-        @apply mt-auto flex flex-wrap gap-4 pt-6;
-    }
-
-    /* A link styled as a button; its shape and colours are classes in the HTML. */
-    .three-col-button {
-        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
-    }
-
-    /* Optional icon after the button text */
-    .three-col-button-icon {
-        @apply size-5 shrink-0 transition-transform duration-200;
-    }
-
-    /* Arrows nudge in their direction on hover */
-    .three-col-button:hover .three-col-icon-nudge-right {
-        @apply motion-safe:translate-x-0.75;
-    }
-
-    .three-col-button:hover .three-col-icon-nudge-up-right {
-        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
-    }
-
-    /* Edited text stays plain and wraps safely */
-    .three-col-intro h2,
-    .three-col-intro p,
-    .three-col-card h3,
-    .three-col-card p {
-        overflow-wrap: anywhere;
-        white-space: pre-wrap;
-    }
-
-
-    /* Badge: a short label above the H2. Its shape, weight and
-       colours are classes in the HTML. */
-    .three-col-badge {
-        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
-        overflow-wrap: anywhere;
-        white-space: pre-wrap;
-    }
-
-    .three-col .three-col-badge + * {
-        @apply mt-0;
-    }
-
-}
-.section-selector-6 .three-col-card:nth-child(1) {
-    background-color: #86efac; /* verde */
-    border-color: #86efac;
-}
-
-.section-selector-6 .three-col-card:nth-child(2) {
-    background-color: #bae6fd; /* azul */
-    border-color: #bae6fd;
-}
-
-.section-selector-6 .three-col-card:nth-child(3) {
-    background-color: #fbcfe8; /* rosa */
-    border-color: #fbcfe8;
-}
-
     </style>
 
 	<!-- Google Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700&family=Playfair+Display:wght@400;700&family=Saira+Condensed:wght@400;700&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700&family=Playfair+Display:wght@400;700&family=Saira+Condensed:wght@700&display=swap" rel="stylesheet">
+
 </head>
 
 
@@ -982,29 +775,28 @@
 
     <!-- Pastes sections of main content below -->
     <main>
-<!-- Split section -->
-<<!-- Split section -->
-<section class="split bg-lime-300 section-selector-1">
-    <div class="split-grid">
+        <!-- Split section -->
+        <section class="split section-selector-1 bg-lime-300 selection-selector-1">
+            <div class="split-grid">
 
-        <div class="split-text">
-            <span class="split-badge rounded-md font-bold bg-black text-white">OUR MISSION</span>
-            <h2 class="text-black font-bold text-4xl md:text-5xl">About us</h2>
-            <p class="text-black text-2xl">We help our clients reinvent their brands, products, and culture for a fast-changing and diverse world.</p>
-            <div class="split-buttons">
-                <a href="#" class="split-button rounded-lg bg-slate-950 text-white hover:bg-slate-900">
-                    Read case studies
-                    <svg class="split-button-icon split-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                </a>
+                <div class="split-text">
+                    <span class="split-badge rounded-md font-bold bg-black text-white">OUR MISSION</span>
+                    <h2 class="text-black text-5xl md:text-6xl font-bold">About us</h2>
+                    <p class="text-black md:text-2xl">We help our clients reinvent their brands, products, and culture for a fast-changing and diverse world.</p>
+                    <div class="split-buttons">
+                        <a href="#" class="split-button rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+                            Read case studies
+                            <svg class="split-button-icon split-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image aspect-[4/3] object-cover" src="assets/img/800x480-credit-card.jpg" alt="Person paying by card while shopping" width="800" height="480" loading="lazy" decoding="async">
+                </div>
+
             </div>
-        </div>
-
-        <div class="split-media">
-            <img class="split-image" src="assets/img/800x480-credit-card.jpg" alt="Placeholder image" width="1200" height="900" loading="lazy" decoding="async">
-        </div>
-
-    </div>
-</section>
+        </section>
 <!-- Three-column section -->
 <section class="three-col three-col-bordered bg-white section-selector-2">
 
@@ -1016,42 +808,39 @@
     <div class="three-col-grid">
 
         <article class="three-col-card border-2 border-slate-300 rounded-xl shadow-lg shadow-slate-900/20">
-            <img src="assets/img/candle-1.jpg" alt="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside" width="460" height="280" loading="lazy" decoding="async">
+            <img src="assets/img/candle-1.jpg" alt="Lit gin and tonic scented candle on a wooden stand" width="794" height="529" loading="lazy" decoding="async">
             <div class="three-col-card-body">
                 <h3 class="text-black font-bold">Gin and Tonic Candle</h3>
-                <p class="text-black">€14.91</p>
+                <p class="text-black font-bold">€14.91</p>
                 <div class="three-col-buttons">
                     <a href="#" class="three-col-button rounded-full bg-slate-900 text-white hover:bg-slate-800">
                         Add to cart
-                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
                 </div>
             </div>
         </article>
 
         <article class="three-col-card border-2 border-slate-300 rounded-xl shadow-lg shadow-slate-900/20">
-            <img src="assets/img/candle-2.jpg" alt="Smiling woman in sunglasses and a denim jacket against a bright yellow wall" width="460" height="280" loading="lazy" decoding="async">
+            <img src="assets/img/candle-2.jpg" alt="Apple strudel scented candle with fruit and grapes" width="793" height="529" loading="lazy" decoding="async">
             <div class="three-col-card-body">
                 <h3 class="text-black font-bold">Apple Strudel Candle</h3>
-                <p class="text-black">€14.91</p>
+                <p class="text-black font-bold">€14.91</p>
                 <div class="three-col-buttons">
                     <a href="#" class="three-col-button rounded-full bg-slate-900 text-white hover:bg-slate-800">
                         Add to cart
-                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
                 </div>
             </div>
         </article>
 
         <article class="three-col-card border-2 border-slate-300 rounded-xl shadow-lg shadow-slate-900/20">
-            <img src="assets/img/candle-3.jpg" alt="Person working on a laptop at a wooden desk beside a window" width="460" height="280" loading="lazy" decoding="async">
+            <img src="assets/img/candle-3.jpg" alt="Collection of scented candles including a lavender candle" width="794" height="529" loading="lazy" decoding="async">
             <div class="three-col-card-body">
                 <h3 class="text-black font-bold">Lavendar Candle</h3>
-                <p class="text-black">€29.89</p>
+                <p class="text-black font-bold">€29.89</p>
                 <div class="three-col-buttons">
                     <a href="#" class="three-col-button rounded-full bg-slate-900 text-white hover:bg-slate-800">
                         Add to cart
-                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
                 </div>
             </div>
@@ -1061,8 +850,7 @@
 </section>
 
 <!-- Three-column section -->
-<!-- Three-column section -->
-<section class="three-col bg-sky-950 section-selector-3">
+<section class="three-col three-col-card-bg bg-sky-950 section-selector-3">
 
     <div class="three-col-intro">
         <h2 class="text-sky-200 font-bold">Refactoring UI</h2>
@@ -1072,67 +860,66 @@
     <div class="three-col-grid">
 
         <article class="three-col-card">
-            <svg class="three-col-icon size-20 mx-auto text-sky-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+            <svg class="three-col-icon size-20 text-sky-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
             <div class="three-col-card-body">
-                <h3 class="text-sky-100 font-bold">Color Palettes</h3>
+                <h3 class="text-sky-200 font-bold">Color Palettes</h3>
                 <p class="text-slate-300">Included are over a dozen color palettes, along with sample UIs showing them in use.</p>
             </div>
         </article>
 
         <article class="three-col-card">
-            <svg class="three-col-icon size-20 mx-auto text-sky-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+            <svg class="three-col-icon size-20 text-sky-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
             <div class="three-col-card-body">
-                <h3 class="text-sky-100 font-bold">Component Gallery</h3>
+                <h3 class="text-sky-200 font-bold">Component Gallery</h3>
                 <p class="text-slate-300">A huge resource of 20+ component/layout categories, and 200+ individual component styles.</p>
             </div>
         </article>
 
         <article class="three-col-card">
-            <svg class="three-col-icon size-20 mx-auto text-sky-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>
+            <svg class="three-col-icon size-20 text-sky-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg>
             <div class="three-col-card-body">
-                <h3 class="text-sky-100 font-bold">Video tutorials</h3>
+                <h3 class="text-sky-200 font-bold">Video tutorials</h3>
                 <p class="text-slate-300">Three in-depth video tutorials that walk through common UI design scenarios.</p>
             </div>
         </article>
 
     </div>
 </section>
-
 <!-- Four-column section -->
-<section class="four-col bg-gray-200">
+<section class="four-col bg-neutral-200 py-16 md:py-16">
 
-    <div class="four-col-intro">
-        <h2 class="text-black font-bold">Get features to<br><span class="text-rose-500">power your business</span></h2>
-        <p class="text-black">How companies succeed with our product</p>
+    <div class="four-col-intro max-w-none">
+        <h2 class="text-black text-6xl md:text-7xl font-bold"><span class="block">Get features to</span><span class="block text-red-500">power your business</span></h2>
+        <p class="text-slate-600 md:text-2xl">How companies succeed with our product</p>
     </div>
 
     <div class="four-col-grid">
 
         <article class="four-col-card">
             <div class="four-col-card-body">
-                <h3 class="text-black font-bold text-2xl md: text-5xl">10%</h3>
-                <p class="text-black">Average annual growth rate of our customers.</p>
+                <h3 class="text-black text-4xl md:text-5xl font-bold">140%</h3>
+                <p class="text-black text-lg">Average annual growth rate of our customers.</p>
             </div>
         </article>
 
         <article class="four-col-card">
             <div class="four-col-card-body">
-                <h3 class="text-black font-bold text-2xl md: text-5xl">$20bn</h3>
-                <p class="text-black">Revenue generated by our community partners.</p>
+                <h3 class="text-black text-4xl md:text-5xl font-bold">$20bn</h3>
+                <p class="text-black text-lg">Revenue generated by our community partners.</p>
             </div>
         </article>
 
         <article class="four-col-card">
             <div class="four-col-card-body">
-                <h3 class="text-black font-bold text-2xl md: text-5xl">5.6m</h3>
-                <p class="text-black">Active users since launch of our platform.</p>
+                <h3 class="sqk text-4xl md:text-5xl font-bold">5.6m</h3>
+                <p class="text-black text-lg">Active users since launch of our platform.</p>
             </div>
         </article>
 
         <article class="four-col-card">
             <div class="four-col-card-body">
-                <h3 class="text-black font-bold text-2xl md: text-5xl">439k</h3>
-                <p class="text-black">Average number of transactions per month.</p>
+                <h3 class="text-black text-4xl md:text-5xl font-bold">439k</h3>
+                <p class="text-black text-lg">Average number of transactions per month.</p>
             </div>
         </article>
 
@@ -1140,7 +927,7 @@
 </section>
 
 <!-- Three-column section -->
-<section class="three-col three-col-bordered bg-slate-50 section-selector-6">
+<section class="three-col three-col-card-bg bg-white">
 
     <div class="three-col-intro">
         <h2 class="text-black font-bold">Nice section heading</h2>
@@ -1149,27 +936,27 @@
 
     <div class="three-col-grid">
 
-        <article class="three-col-card border-2 border-slate-50 rounded-xl">
-            <img src="assets/img/460x300-trans-couple-coffee.png" alt="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside" width="460" height="280" loading="lazy" decoding="async">
+        <article class="three-col-card bg-green-300">
+            <img src="assets/img/460x300-trans-couple-coffee.png" alt="Couple enjoying coffee together" width="460" height="300" loading="lazy" decoding="async">
             <div class="three-col-card-body">
                 <h3 class="text-black font-bold">Lunevedy Cafe Bakery</h3>
-                <p class="text-slate-950">Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
+                <p class="text-black">Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
             </div>
         </article>
 
-        <article class="three-col-card border-2 border-slate-50 rounded-xl">
-            <img src="assets/img/460x300-trans-woman-smiling.png" alt="Smiling woman in sunglasses and a denim jacket against a bright yellow wall" width="460" height="280" loading="lazy" decoding="async">
+        <article class="three-col-card bg-rose-200">
+            <img src="assets/img/460x300-trans-woman-smiling.png" alt="Smiling woman" width="460" height="300" loading="lazy" decoding="async">
             <div class="three-col-card-body">
                 <h3 class="text-black font-bold">Lunevedy Fashion Store</h3>
-                <p class="text-slate-950">Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
+                <p class="text-black">Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
             </div>
         </article>
 
-        <article class="three-col-card border-2 border-slate-50 rounded-xl">
-            <img src="assets/img/460x300-trans-man-laptop.png" alt="Person working on a laptop at a wooden desk beside a window" width="460" height="280" loading="lazy" decoding="async">
+        <article class="three-col-card bg-sky-200">
+            <img src="assets/img/460x300-trans-man-laptop.png" alt="Man working on a laptop" width="460" height="300" loading="lazy" decoding="async">
             <div class="three-col-card-body">
                 <h3 class="text-black font-bold">Learn JavaScript today</h3>
-                <p class="text-slate-950">Supercharge your web design career with the Lunevedy: JavaScript for Beginners training course. All important topics covered.</p>
+                <p class="text-black">Supercharge your web design career with the Lunevedy: JavaScript for Beginners training course. All important topics covered.</p>
             </div>
         </article>
 
@@ -1179,7 +966,4 @@
     </main>
 
 </body>
-</html><!-- Three-column section -->
-
-    </div>
-</section>
+</html>
